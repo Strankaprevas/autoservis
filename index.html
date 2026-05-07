@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Auto Works - Precision Car Care</title>
+    <meta name="description" content="Luxury & everyday auto service. EV specialists. Lifetime engine warranty. Instant quotes. 5-star rated.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body class="font-poppins bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-x-hidden">
+    <!-- Floating Chat Bubble -->
+    <button id="chat-toggle" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 text-white rounded-full shadow-2xl hover:scale-110 transition-all z-50 flex items-center justify-center text-2xl">💬</button>
+    <div id="chat-window" class="fixed bottom-24 right-6 w-80 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl hidden z-50 p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h4 class="font-bold text-gray-900">Live Support</h4>
+            <button onclick="toggleChat()" class="text-gray-500 hover:text-gray-900">&times;</button>
+        </div>
+        <div id="chat-messages" class="h-48 overflow-y-auto mb-4 space-y-2 text-sm"></div>
+        <input id="chat-input" type="text" placeholder="Ask about services..." class="w-full p-3 border border-gray-200 rounded-xl outline-none">
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-black/50 backdrop-blur-2xl z-50 border-b border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-black bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600 bg-clip-text text-transparent drop-shadow-lg">Velocity Auto</div>
+            <ul class="hidden lg:flex space-x-12">
+                <li><a href="#home" class="hover:text-emerald-400 font-semibold transition-all">Home</a></li>
+                <li><a href="#pricing" class="hover:text-emerald-400 font-semibold transition-all">Pricing</a></li>
+                <li><a href="#services" class="hover:text-emerald-400 font-semibold transition-all">Services</a></li>
+                <li><a href="#gallery" class="hover:text-emerald-400 font-semibold transition-all">Gallery</a></li>
+                <li><a href="#contact" class="hover:text-emerald-400 font-semibold transition-all">Contact</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm bg-emerald-500/20 px-3 py-1 rounded-full font-medium">24/7 Emergency</span>
+                <button onclick="scrollTo('#estimator')" class="bg-gradient-to-r from-emerald-500 to-green-600 px-8 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-xl">Get Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Parallax Hero -->
+    <section id="home" class="min-h-screen relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-purple-900/50 to-black/80"></div>
+        <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover" poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-car-driving-on-the-road-46284-large.mp4" type="video/mp4">
+        </video>
+        <div class="relative z-10 flex items-center justify-center min-h-screen px-6">
+            <div class="text-center max-w-4xl mx-auto" data-aos="zoom-in">
+                <div class="inline-block bg-black/50 px-8 py-4 rounded-2xl mb-8 backdrop-blur-sm">
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight bg-gradient-to-r from-white via-emerald-300 to-blue-400 bg-clip-text text-transparent">PRECISION</h1>
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-black bg-gradient-to-r from-emerald-400 to-purple-500 bg-clip-text text-transparent">AUTO CARE</h1>
+                </div>
+                <p class="text-xl md:text-2xl mb-12 opacity-90 max-w-2xl mx-auto">Luxury vehicles to daily drivers. EV certified. Lifetime powertrain warranty.</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="scrollTo('#estimator')" class="bg-gradient-to-r from-emerald-500 to-green-600 px-12 py-5 text-xl rounded-2xl font-bold hover:scale-105 shadow-2xl transition-all">Instant Estimator</button>
+                    <button onclick="scrollTo('#contact')" class="border-2 border-white/50 px-12 py-5 text-xl rounded-2xl font-bold hover:bg-white hover:text-black transition-all backdrop-blur-sm">Book Service</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Estimator -->
+    <section id="estimator" class="py-24 px-6 bg-black/20 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-black text-center mb-20 bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent" data-aos="fade-up">Quick Service Estimator</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-8 bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20">
+                    <label class="block text-lg mb-4 font-semibold">Service Type</label>
+                    <select id="service-type" class="w-full p-4 bg-black/30 border border-white/30 rounded-xl text-white">
+                        <option value="oil">Oil Change - $49</option>
+                        <option value="brake">Brake Service - $249</option>
+                        <option value="tire">Tire Rotation - $29</option>
+                        <option value="engine">Engine Diagnostic - $129</option>
+                        <option value="transmission">Transmission - $899</option>
+                    </select>
+                </div>
+                <div class="p-8 bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20">
+                    <label class="block text-lg mb-4 font-semibold">Vehicle Type</label>
+                    <select id="vehicle-type" class="w-full p-4 bg-black/30 border border-white/30 rounded-xl text-white">
+                        <option value="1">Sedan/SUV (+$0)</option>
+                        <option value="1.5">Truck (+50%)</option>
+                        <option value="2">Luxury/EV (+100%)</option>
+                    </select>
+                </div>
+                <div class="p-8 bg-emerald-500/20 backdrop-blur-xl rounded-3xl border border-emerald-400 md:col-span-2 lg:col-span-1">
+                    <div class="text-4xl font-black mb-4" id="estimate-price">$49</div>
+                    <div class="text-sm opacity-75 mb-6">Starting Price (taxes extra)</div>
+                    <button onclick="calculateEstimate()" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-xl">Update Estimate</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Tables -->
+    <section id="pricing" class="py-24 bg-gradient-to-b from-slate-800 to-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-black text-center mb-20" data-aos="fade-up">Transparent Pricing</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-10 border border-white/20 hover:scale-105 transition-all group" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-3xl font-black mb-6 text-emerald-400">Basic</h3>
+                    <div class="text-5xl font-black mb-8">$99<span class="text-xl font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-4"></span>Oil Changes</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-4"></span>Tire Rotation</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-4"></span>25-Point Inspection</li>
+                    </ul>
+                    <button class="w-full bg-emerald-500 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 transition">Choose Basic</button>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-500/20 to-blue-500/20 backdrop-blur-xl rounded-3xl p-10 border-2 border-emerald-400 relative md:row-span-2 hover:scale-105 transition-all group" data-aos="fade-up">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-black px-6 py-2 rounded-xl text-emerald-400 font-bold">Most Popular</div>
+                    <h3 class="text-3xl font-black mb-6 text-white">Premium</h3>
+                    <div class="text-5xl font-black mb-8 text-emerald-400">$299<span class="text-xl font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-white rounded-full mr-4"></span>Everything in Basic</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-white rounded-full mr-4"></span>Brake Service</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-white rounded-full mr-4"></span>Engine Diagnostics</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-white rounded-full mr-4"></span>Priority Booking</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-white rounded-full mr-4"></span>Free Loaner Car</li>
+                    </ul>
+                    <button class="w-full bg-white text-emerald-600 py-4 rounded-2xl font-bold hover:bg-gray-100 transition shadow-2xl">Get Premium</button>
+                </div>
+                <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-10 border border-white/20 hover:scale-105 transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-3xl font-black mb-6 text-purple-400">Elite</h3>
+                    <div class="text-5xl font-black mb-8">$599<span class="text-xl font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-purple-400 rounded-full mr-4"></span>Everything in Premium</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-purple-400 rounded-full mr-4"></span>EV Battery Service</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-purple-400 rounded-full mr-4"></span>24/7 Roadside</li>
+                    </ul>
+                    <button class="w-full bg-purple-500 text-white py-4 rounded-2xl font-bold hover:bg-purple-600 transition">Choose Elite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-gradient-to-r from-slate-800 to-purple-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-black text-center mb-20" data-aos="fade-up">Our Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&w=800&q=80" alt="Engine repair" class="rounded-2xl hover:scale-105 transition-all cursor-pointer shadow-2xl" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&w=800&q=80" alt="Brake service" class="rounded-2xl hover:scale-105 transition-all cursor-pointer shadow-2xl" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1552519507-da3
